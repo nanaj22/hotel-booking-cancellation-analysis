@@ -1,27 +1,79 @@
-# Hotel booking cancellations in Portugal
+# Hotel Booking Cancellation Analysis
 
-I led a five-person university project and was responsible for cleaning, preprocessing and exploring 119,390 booking records from two hotels. For this portfolio version, I used AI assistance to revisit the cleaning decisions, rebuild the models and check the results.
+## Project Overview
 
-[View the notebook with results](hotel-cancellations.ipynb)
+This project analyses 119,390 booking records from a city hotel
+and a resort hotel in Portugal to identify cancellation patterns,
+customer booking behaviour and factors associated with booking
+cancellations.
 
-## Should identical rows be removed?
+The analysis applies exploratory data analysis (EDA),
+classification and clustering techniques.
 
-This was the cleaning decision that changed the results most visibly. Removing 31,994 repeated rows brought the cancellation rate down from **37.04% to 27.49%**. Without unique booking IDs, I couldn't tell whether identical rows represented duplicate entries or separate reservations with the same details. I kept all rows for the main analysis and reported both rates. The dataset counts no-shows as cancellations.
+## My Contribution
 
-## How far ahead did guests book?
+As the project leader, I was responsible for:
 
-![Cancellation rates by lead time, from 9.6% within a week to 57.0% over 180 days ahead](lead.png)
+- Project coordination
+- Data cleaning and preprocessing
+- Exploratory data analysis (EDA)
+- Data visualisation and interpretation
 
-For bookings made more than 180 days ahead, I would test whether a reminder helps guests cancel earlier, giving the hotel more time to resell rooms. I'd measure how many room nights the hotel recovered.
+## Tools & Technologies
 
-## Can we flag cancellations at booking?
+- Python
+- Pandas and NumPy
+- Matplotlib
+- Scikit-learn
+- Google Colab
 
-The original classifier had access to the final reservation status, which gave away the answer. The revised notebook excludes it and tests on 7,245 later bookings from April to June 2017.
+## Methodology
 
-At the default threshold, the gradient boosting model reached **74.96% accuracy** and caught 35.90% of cancellations. Lowering the threshold to 0.28 caught 81.49%, but 1,571 of the 3,319 alerts were false alarms. I'd test low-cost reminders before using these scores for anything that affects a reservation.
+1. Data cleaning and preprocessing
+2. Exploratory data analysis
+3. Feature engineering
+4. Classification model comparison
+5. Model evaluation and threshold optimisation
+6. K-Means clustering
 
-## Run the analysis
+## Key Findings
 
-Download [Hotel Booking Demand](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand) and use the 32-column hotel_bookings.csv. Open the notebook in Colab and upload the CSV when prompted. To run locally, put the CSV beside the notebook, install the dependencies with `pip install -r requirements.txt` in a Python 3.12 Jupyter environment and run all cells. The notebook creates the results folder.
+- The overall cancellation rate was 37.04%.
+- City Hotel recorded a higher cancellation rate (41.73%)
+  compared to Resort Hotel (27.76%).
+- Bookings made more than 180 days in advance recorded
+  a cancellation rate of 57.01%.
+- Bookings made within seven days of arrival recorded
+  a cancellation rate of 9.63%.
 
-Original dataset by Nuno Antonio, Ana Almeida and Luis Nunes, [Hotel booking demand datasets](https://doi.org/10.1016/j.dib.2018.11.126).
+### Cancellation Rate by Lead Time
+
+![Cancellation Rate by Lead Time](lead.png)
+
+## Model Performance
+
+The Histogram Gradient Boosting classifier was evaluated
+using 7,245 booking records from April to June 2017.
+
+| Metric | Default Threshold | Optimised Threshold |
+|--------|------------------|---------------------|
+| Threshold | 0.50 | 0.28 |
+| Accuracy | 74.96% | 72.84% |
+| Precision | 63.69% | 52.67% |
+| Recall | 35.90% | 81.49% |
+| F1-Score | 45.92% | 63.98% |
+| ROC-AUC | 0.817 | 0.817 |
+
+## Dataset
+
+[Hotel Booking Demand – Kaggle](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand)
+
+## Project Files
+
+| File | Description |
+|------|-------------|
+| [hotel-cancellations.ipynb](hotel-cancellations.ipynb) | Python notebook and analysis results |
+| [requirements.txt](requirements.txt) | Required Python libraries |
+| [lead.png](lead.png) | Lead time visualisation |
+
+---
